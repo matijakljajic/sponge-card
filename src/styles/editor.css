@@ -55,7 +55,7 @@ main {
 
 main:has(.text-editor:not([hidden])) {
   --layout-scale: 1;
-  block-size: 100dvh;
+  block-size: var(--visible-viewport-height, 100dvh);
   overflow: clip;
 }
 

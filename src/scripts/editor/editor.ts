@@ -26,6 +26,7 @@ const switchScreen = createBubbleWipe(
 const applyPreviewZoom = preserveBoardSizeOnZoom(canvas, previewBoard);
 const cardImages = createCardImages();
 const presetsById = new Map(timecardPresets.map((preset) => [preset.id, preset]));
+const visualViewport = window.visualViewport;
 let renderVersion = 0;
 let confirmedPreset = timecardPresets[0];
 let confirmedText = confirmedPreset.name;
@@ -43,6 +44,14 @@ function updateFontSizeValue() {
 
 function updateDownloadButton() {
   downloadButton.disabled = !previewReady || !textEditor.hidden;
+}
+
+function updateEditorViewport() {
+  document.documentElement.style.setProperty(
+    '--visible-viewport-height',
+    `${visualViewport?.height ?? window.innerHeight}px`,
+  );
+  centerTextInput();
 }
 
 async function render() {
@@ -129,6 +138,9 @@ function closeTextEditor() {
 }
 
 textInput.addEventListener('input', centerTextInput);
+visualViewport?.addEventListener('resize', updateEditorViewport);
+visualViewport?.addEventListener('scroll', updateEditorViewport);
+window.addEventListener('resize', updateEditorViewport);
 new ResizeObserver(centerTextInput).observe(textInput, { box: 'border-box' });
 document.fonts.addEventListener('loadingdone', centerTextInput);
 editButton.addEventListener('click', () => void switchScreen(openTextEditor));
