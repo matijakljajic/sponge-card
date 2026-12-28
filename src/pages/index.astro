@@ -10,6 +10,8 @@ const imagePreloads = new Set([
   ...frameTiles.map(({ url }) => url),
   ...timecardPresets.flatMap(({ background }) => 'image' in background ? [assetUrl(background.image)] : []),
 ]);
+const someTimeLaterFont = assetUrl('fonts/some-time-later.woff2');
+const bowlbyOneFont = assetUrl('fonts/bowlby-one.ttf');
 imagePreloads.delete(siteBackground);
 imagePreloads.delete(bubbleFrames);
 ---
@@ -21,6 +23,8 @@ imagePreloads.delete(bubbleFrames);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Timecard maker</title>
+    <link rel="preload" as="font" type="font/woff2" href={someTimeLaterFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/ttf" href={bowlbyOneFont} crossorigin="anonymous" />
     <link rel="preload" as="image" href={siteBackground} fetchpriority="high" />
     {[...imagePreloads].map((href) => <link rel="preload" as="image" href={href} />)}
     <link rel="preload" as="image" href={bubbleFrames} type="image/avif" fetchpriority="low" />
