@@ -1,12 +1,12 @@
 @font-face {
   font-family: 'Some Time Later';
-  src: url('/fonts/some-time-later.woff2') format('woff2');
+  src: url('/sponge-card/fonts/some-time-later.woff2') format('woff2');
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Bowlby One';
-  src: url('/fonts/bowlby-one.ttf') format('truetype');
+  src: url('/sponge-card/fonts/bowlby-one.ttf') format('truetype');
   font-display: swap;
 }
 
