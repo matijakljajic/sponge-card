@@ -15,6 +15,7 @@ const textInput = document.querySelector<HTMLTextAreaElement>('#card-text')!;
 const fontSizeInput = document.querySelector<HTMLInputElement>('#font-size')!;
 const fontSizeValue = document.querySelector<HTMLOutputElement>('#font-size-value')!;
 const editButton = document.querySelector<HTMLButtonElement>('#edit-text')!;
+const resetButton = document.querySelector<HTMLButtonElement>('#reset-edit')!;
 const cancelButton = document.querySelector<HTMLButtonElement>('#cancel-edit')!;
 const downloadButton = document.querySelector<HTMLButtonElement>('#download')!;
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
@@ -107,10 +108,9 @@ function openTextEditor() {
 }
 
 fontSizeInput.addEventListener('input', updateFontSizeValue);
-draftTemplates.addEventListener('change', (event) => {
-  const choice = event.target;
-  if (!(choice instanceof HTMLInputElement) || !choice.matches('input[type="radio"]')) return;
-  const preset = presetsById.get(choice.value);
+resetButton.addEventListener('click', () => {
+  const choice = draftChoices.find((input) => input.checked);
+  const preset = choice ? presetsById.get(choice.value) : undefined;
   if (!preset) return;
 
   textInput.value = preset.name;

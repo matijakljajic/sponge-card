@@ -4,6 +4,8 @@
 
 Sponge Card is a browser-based maker for SpongeBob-inspired time cards. Pick a template, write your own text, and download the finished card as a PNG.
 
+Found this project useful or fun? Consider giving it a ⭐!
+
 ## Template Gallery
 
 <img src="public/textless/3_Days_Later_BLANK.webp" width="145" alt="3 Days Later background"> <img src="public/textless/Day_Two_BLANK.webp" width="145" alt="Day Two background"> <img src="public/textless/One_Eternity_Later_BLANK.webp" width="145" alt="One Eternity Later background"> <img src="public/textless/UHHH_BLANK.webp" width="145" alt="UHHH background"> <img src="public/textless/Please_Stand_By_BLANK.webp" width="145" alt="Please Stand By background">
