@@ -1,0 +1,80 @@
+---
+import BlackboardFrame from '../components/BlackboardFrame.astro';
+import BubbleWipe from '../components/BubbleWipe.astro';
+import TemplateGallery from '../components/TemplateGallery.astro';
+import { assetUrl, bubbleFrames, bubbleSound, frameTiles, siteBackground } from '../scripts/assets/asset-urls';
+import { timecardPresets } from '../scripts/presets';
+import '../styles/editor.css';
+
+const imagePreloads = new Set([
+  ...frameTiles.map(({ url }) => url),
+  ...timecardPresets.flatMap(({ background }) => 'image' in background ? [assetUrl(background.image)] : []),
+]);
+imagePreloads.delete(siteBackground);
+imagePreloads.delete(bubbleFrames);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="darkreader-lock" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timecard maker</title>
+    <link rel="preload" as="image" href={siteBackground} fetchpriority="high" />
+    {[...imagePreloads].map((href) => <link rel="preload" as="image" href={href} />)}
+    <link rel="preload" as="image" href={bubbleFrames} type="image/avif" fetchpriority="low" />
+    <link rel="preload" as="fetch" href={bubbleSound} crossorigin="anonymous" />
+  </head>
+  <body style={{ '--site-background': `url("${siteBackground}")` }}>
+    <main>
+      <h1>Timecard maker</h1>
+
+      <div class="editor">
+        <p id="status" role="status"></p>
+
+        <figure id="preview-panel" class="preview">
+          <div class="preview-board">
+            <div class="board-face">
+              <BlackboardFrame />
+              <canvas id="card" width="960" height="720" role="img" aria-label="Timecard preview"></canvas>
+              <noscript>
+                <p class="preview-fallback">Enable JavaScript to preview and download your card.</p>
+              </noscript>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-controls">
+                <button id="edit-text" type="button" aria-expanded="false" aria-controls="text-editor" disabled>Edit text</button>
+                <button id="download" type="button" disabled>Download PNG</button>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <form id="text-editor" class="text-editor" aria-label="Edit timecard" hidden>
+          <section class="editor-templates" aria-labelledby="templates-title">
+            <h2 id="templates-title">Templates</h2>
+            <TemplateGallery name="draft-template" />
+          </section>
+          <div>
+            <h2><label for="card-text">Timecard text</label></h2>
+            <textarea id="card-text" rows="3" spellcheck="false">{timecardPresets[0].name}</textarea>
+            <div class="font-size-control">
+              <label for="font-size">Font size <output id="font-size-value" for="font-size">100%</output></label>
+              <input id="font-size" type="range" min="80" max="120" step="1" value="100" />
+            </div>
+          </div>
+          <div class="text-editor-actions">
+            <button id="cancel-edit" type="button">Cancel</button>
+            <button type="submit">Confirm</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <BubbleWipe />
+  </body>
+</html>
+
+<script>
+  import '../scripts/editor/editor';
+</script>

@@ -1,0 +1,20 @@
+---
+import { timecardPresets } from '../scripts/presets';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<div id="draft-templates" class="template-gallery" role="radiogroup" aria-label="Timecard templates" tabindex="0">
+  {timecardPresets.map(({ id, name: title }, index) => (
+    <label class="template-choice">
+      <input type="radio" name={name} value={id} aria-label={title} checked={index === 0} />
+      <span class="template-thumbnail">
+        <img data-template-preview={id} alt="" hidden />
+      </span>
+    </label>
+  ))}
+</div>

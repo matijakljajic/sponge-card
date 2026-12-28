@@ -1,0 +1,12 @@
+---
+import { frameTiles } from '../scripts/assets/asset-urls';
+---
+
+<div class="board-frame" aria-hidden="true">
+  {frameTiles.map(({ area, url }) => (
+    <span class="board-tile" style={{
+      '--tile-image': `url("${url}")`,
+      'grid-area': area,
+    }}></span>
+  ))}
+</div>
